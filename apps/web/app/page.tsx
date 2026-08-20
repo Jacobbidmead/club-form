@@ -1,5 +1,5 @@
 import { getSiteSettings } from "@/utils/queries/siteSettings";
-import LandingPage from "./components/LandingPage";
+import LandingPage from "../components/templates/LandingPage";
 
 export const revalidate = 60;
 

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import client from "@/utils/sanity";
-import PageBody from "../components/PageBody";
+import PageBody from "../../components/templates/PageBody";
 import { Page } from "../types/page-types.ts";
 import { getPage } from "@/utils/queries/page";
 import { getSiteSettings } from "@/utils/queries/siteSettings";
