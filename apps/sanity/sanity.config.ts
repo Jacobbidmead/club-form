@@ -1,14 +1,36 @@
-import {visionTool} from '@sanity/vision'
-import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
+import { visionTool } from "@sanity/vision";
+import { defineConfig } from "sanity";
+import { structureTool } from "sanity/structure";
 
-import {schemaTypes} from './schemas'
+import { schemaTypes } from "./schemas";
 
 export default defineConfig({
-  name: 'default',
-  title: 'Club Form',
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id',
-  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
-  plugins: [structureTool(), visionTool()],
-  schema: {types: schemaTypes},
-})
+  name: "default",
+  title: "Club Form",
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || "your-project-id",
+  dataset: process.env.SANITY_STUDIO_DATASET || "production",
+  plugins: [
+    structureTool({
+      name: "content",
+      title: "Content",
+      structure: (S) =>
+        S.list()
+          .title("Content")
+          .items([
+            S.listItem()
+              .title("Landing Page")
+              .child(S.document().schemaType("landingPage").documentId("page")),
+            S.listItem().title("Pages").child(S.document().schemaType("page").documentId("page")),
+            // Divider
+            S.divider(),
+            // Site Settings (Single Document)
+            S.listItem()
+              .title("Site Settings")
+              .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+            // Terms & Conditions (Single Document)
+          ]),
+    }),
+    visionTool(),
+  ],
+  schema: { types: schemaTypes },
+});

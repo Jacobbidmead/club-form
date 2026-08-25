@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
+import {pageComponents} from './page-components'
+
 export const page = defineType({
   name: 'page',
   title: 'Page',
@@ -11,7 +13,7 @@ export const page = defineType({
       name: 'components',
       title: 'Components',
       type: 'array',
-      of: [{type: 'component'}],
+      of: pageComponents,
     }),
   ],
 })

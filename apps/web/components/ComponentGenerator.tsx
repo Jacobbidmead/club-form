@@ -4,26 +4,24 @@ import { componentRegistry, type ComponentData } from "./component-registry";
 
 export type SanityComponent = {
   _key: string;
-  _type: "component";
-  contentType: string;
-  props?: ComponentData;
-};
+  _type: string;
+} & ComponentData;
 
 type ComponentGeneratorProps = {
   components?: SanityComponent[];
 };
 
 export default function ComponentGenerator({ components = [] }: ComponentGeneratorProps) {
-  return components.map(({ _key, contentType, props = {} }) => {
-    const registeredComponent = componentRegistry[contentType];
+  return components.map((component) => {
+    const registeredComponent = componentRegistry[component._type];
 
     if (!registeredComponent) {
-      console.warn(`No UI component is registered for Sanity content type: ${contentType}`);
+      console.warn(`No UI component is registered for Sanity content type: ${component._type}`);
       return null;
     }
 
-    const Component = registeredComponent as unknown as ComponentType<ComponentData>;
+    const Component = registeredComponent as unknown as ComponentType<SanityComponent>;
 
-    return <Component key={_key} {...props} />;
+    return <Component key={component._key} {...component} />;
   });
 }
