@@ -19,8 +19,10 @@ export default defineConfig({
           .items([
             S.listItem()
               .title("Landing Page")
-              .child(S.document().schemaType("landingPage").documentId("page")),
-            S.listItem().title("Pages").child(S.document().schemaType("page").documentId("page")),
+              .child(S.document().schemaType("landingPage").documentId("landingPage")),
+            S.listItem()
+              .title("Pages")
+              .child(S.documentTypeList("page").title("Pages")),
             // Divider
             S.divider(),
             // Site Settings (Single Document)
