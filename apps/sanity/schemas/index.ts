@@ -1,3 +1,5 @@
-import {club} from './club'
+import { siteSettings } from "./siteSettings";
+import { component } from "./component";
+import { page } from "./page";
 
-export const schemaTypes = [club]
+export const schemaTypes = [siteSettings, component, page];
