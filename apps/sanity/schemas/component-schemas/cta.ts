@@ -35,6 +35,34 @@ export const cta = defineType({
       type: "url",
       hidden: ({ parent }) => parent?.linkType !== "external",
     }),
+    defineField({
+      name: "variant",
+      title: "Style",
+      type: "string",
+      options: {
+        list: [
+          { title: "Primary", value: "primary" },
+          { title: "Secondary", value: "secondary" },
+          { title: "Quiet", value: "quiet" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "primary",
+    }),
+    defineField({
+      name: "size",
+      title: "Size",
+      type: "string",
+      options: {
+        list: [
+          { title: "Small", value: "sm" },
+          { title: "Medium", value: "md" },
+          { title: "Large", value: "lg" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "md",
+    }),
   ],
   preview: {
     select: {

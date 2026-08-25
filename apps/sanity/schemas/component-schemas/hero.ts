@@ -22,6 +22,13 @@ export const hero = defineType({
       title: "Subtitle",
       type: "string",
     }),
+    defineField({
+      name: "ctas",
+      title: "Call to action (optional cta)",
+      type: "array",
+      of: [{ type: "cta" }],
+      validation: (rule) => rule.max(2),
+    }),
   ],
   preview: {
     select: {

@@ -2,8 +2,9 @@
   "name": "club-form-app",
   "private": true,
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
+    "panda:generate": "panda codegen && panda cssgen",
+    "build": "npm run panda:generate && turbo run build",
+    "dev": "npm run panda:generate && turbo run dev",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
