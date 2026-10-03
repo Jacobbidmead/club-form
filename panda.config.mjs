@@ -1,20 +1,21 @@
 import { defineConfig } from "@pandacss/dev";
 
+import { breakpoints } from "./theme/breakpoints.mjs";
+
 export default defineConfig({
   // Whether to use css reset
   preflight: true,
 
   // Where to look for your css declarations
-  include: [
-    "./apps/**/*.{js,jsx,ts,tsx}",
-    "./packages/**/*.{js,jsx,ts,tsx}",
-  ],
+  include: ["./apps/web/{app,components}/**/*.{js,jsx,ts,tsx}"],
 
   // Files to exclude
   exclude: [],
 
   // Useful for theme customization
   theme: {
+    // Replaces Panda's default sm/md/lg/xl/2xl breakpoints.
+    breakpoints,
     extend: {
       tokens: {
         colors: {

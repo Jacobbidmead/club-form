@@ -29,7 +29,7 @@ export default function NavMenu({ items }: NavMenuProps) {
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpenOn(open ? null : pathname)}
         className={css({
-          display: { base: "inline-flex", md: "none" },
+          display: { base: "inline-flex", tablet: "none" },
           alignItems: "center",
           justifyContent: "center",
           w: "10",
@@ -46,18 +46,18 @@ export default function NavMenu({ items }: NavMenuProps) {
         id="main-menu"
         data-state={open ? "open" : "closed"}
         className={css({
-          display: { base: "none", md: "flex" },
-          flexDirection: { base: "column", md: "row" },
-          gap: { base: "1", md: "5" },
-          position: { base: "absolute", md: "static" },
+          display: { base: "none", tablet: "flex" },
+          flexDirection: { base: "column", tablet: "row" },
+          gap: { base: "1", tablet: "5" },
+          position: { base: "absolute", tablet: "static" },
           top: "full",
           right: "0",
           zIndex: "10",
-          minW: { base: "48", md: "auto" },
-          p: { base: "4", md: "0" },
-          mt: { base: "2", md: "0" },
-          background: { base: "white", md: "transparent" },
-          border: { base: "1px solid", md: "none" },
+          minW: { base: "48", tablet: "auto" },
+          p: { base: "4", tablet: "0" },
+          mt: { base: "2", tablet: "0" },
+          background: { base: "white", tablet: "transparent" },
+          border: { base: "1px solid", tablet: "none" },
           borderColor: "gray.200",
           borderRadius: "md",
           listStyle: "none",

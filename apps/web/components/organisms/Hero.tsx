@@ -10,7 +10,7 @@ export default function Hero({ heading, subtitle, image, ctas }: Partial<HeroDat
   return (
     <section className={css({ display: "grid", gap: "6", py: "16", px: "6", maxW: "6xl", mx: "auto" })}>
       <div className={css({ display: "grid", gap: "4", maxW: "3xl" })}>
-        <h1 className={css({ fontSize: { base: "4xl", md: "6xl" }, fontWeight: "bold", lineHeight: "tight" })}>
+        <h1 className={css({ fontSize: { base: "4xl", tablet: "6xl" }, fontWeight: "bold", lineHeight: "tight" })}>
           {heading}
         </h1>
         {subtitle && <p className={css({ fontSize: "xl", color: "gray.600" })}>{subtitle}</p>}

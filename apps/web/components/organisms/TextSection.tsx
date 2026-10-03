@@ -14,7 +14,7 @@ export default function TextSection({ title, subtitle, body, image }: ComponentO
         px: "6",
         maxW: "6xl",
         mx: "auto",
-        gridTemplateColumns: { base: "1fr", md: image?.asset ? "1fr 1fr" : "1fr" },
+        gridTemplateColumns: { base: "1fr", tablet: image?.asset ? "1fr 1fr" : "1fr" },
         alignItems: "center",
       })}
     >
@@ -30,7 +30,7 @@ export default function TextSection({ title, subtitle, body, image }: ComponentO
       <SanityImage
         image={image}
         width={1000}
-        sizes="(min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 668px) 50vw, 100vw"
         className={css({ w: "full", h: "auto", borderRadius: "lg" })}
       />
     </section>
