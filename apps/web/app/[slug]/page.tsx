@@ -1,9 +1,8 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import client from "@/utils/sanity";
-import PageBody from "../../components/templates/PageBody";
-import { Page } from "../types/page-types.ts";
-import { getPage } from "@/utils/queries/page";
-import { getSiteSettings } from "@/utils/queries/siteSettings";
+
+import PageBody from "@/components/templates/PageBody";
+import { getPage, getPageSlugs } from "@/utils/queries/page";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -11,38 +10,24 @@ interface PageProps {
 
 export default async function DynamicPage({ params }: PageProps) {
   const { slug } = await params;
+  const page = await getPage(slug);
 
-  const [page, siteSettings, allPages] = await Promise.all([
-    getPage(slug),
-    getSiteSettings(),
-    client.fetch<Pick<Page, "title" | "slug">[]>(`
-      *[_type == "page" && defined(slug.current)] | order(orderRank) {
-        title,
-        slug
-      }
-    `),
-  ]);
+  if (!page) notFound();
 
-  if (!page) return notFound();
+  return <PageBody components={page.components} />;
+}
 
-  return (
-    <PageBody
-      page={page}
-      pages={allPages}
-      siteName={siteSettings?.siteName}
-      siteSubtitle={siteSettings?.subtitle}
-    />
-  );
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const page = await getPage(slug);
+
+  return { title: page?.title ?? undefined };
 }
 
 export async function generateStaticParams() {
-  const slugs = await client.fetch<{ slug: { current: string } }[]>(
-    `*[_type == "page" && defined(slug.current)]{ "slug": slug }`,
-  );
+  const slugs = await getPageSlugs();
 
-  return slugs.map(({ slug }) => ({
-    slug: slug.current,
-  }));
+  return slugs.filter((slug): slug is string => Boolean(slug)).map((slug) => ({ slug }));
 }
 
 export const revalidate = 60;

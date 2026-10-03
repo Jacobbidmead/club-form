@@ -1,14 +1,10 @@
 import { type ComponentType } from "react";
 
-import { componentRegistry, type ComponentData } from "./component-registry";
-
-export type SanityComponent = {
-  _key: string;
-  _type: string;
-} & ComponentData;
+import { componentRegistry } from "./component-registry";
+import type { PageComponent } from "./types";
 
 type ComponentGeneratorProps = {
-  components?: SanityComponent[];
+  components?: PageComponent[];
 };
 
 export default function ComponentGenerator({ components = [] }: ComponentGeneratorProps) {
@@ -20,7 +16,8 @@ export default function ComponentGenerator({ components = [] }: ComponentGenerat
       return null;
     }
 
-    const Component = registeredComponent as unknown as ComponentType<SanityComponent>;
+    // TypeScript can't correlate the registry entry with the narrowed union member.
+    const Component = registeredComponent as ComponentType<PageComponent>;
 
     return <Component key={component._key} {...component} />;
   });

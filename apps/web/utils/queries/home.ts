@@ -1,27 +1,20 @@
-import client from "../../../sanity/utils/sanity";
-import { HomePage } from "@/app/types/page-types";
+import { defineQuery } from "groq";
 
-export async function getHomePage(): Promise<HomePage | null> {
+import client from "@/utils/sanity";
+import type { LandingPageQueryResult } from "@/sanity.types";
+import { componentsFragment, heroFragment } from "./fragments";
+
+export const landingPageQuery = defineQuery(`*[_id == "landingPage"][0]{
+  title,
+  hero { ${heroFragment} },
+  ${componentsFragment}
+}`);
+
+export async function getLandingPage(): Promise<LandingPageQueryResult> {
   try {
-    const data = await client.fetch<HomePage>(
-      `*[_type == "homePage"][0]{
-        title,
-        subtitle,
-        body,
-        featuredPages[]->{
-          title,
-          slug,
-          coverImage{
-            asset->{_id,url},
-            alt
-          }
-        }
-      }`,
-    );
-
-    return data;
+    return await client.fetch(landingPageQuery);
   } catch (error) {
-    console.error("Error fetching home page:", error);
+    console.error("Error fetching landing page:", error);
     return null;
   }
 }

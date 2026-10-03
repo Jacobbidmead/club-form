@@ -1,10 +1,23 @@
-import { getSiteSettings } from "@/utils/queries/siteSettings";
-import LandingPage from "../components/templates/LandingPage";
+import { css } from "styled-system/css";
+
+import Hero from "@/components/organisms/Hero";
+import PageBody from "@/components/templates/PageBody";
+import { getLandingPage } from "@/utils/queries/home";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const { coverImages, siteName } = await getSiteSettings();
+  const landingPage = await getLandingPage();
 
-  return <LandingPage coverImages={coverImages} siteName={siteName} />;
+  // A fresh dataset has no landing page yet; render a placeholder rather than a 404.
+  if (!landingPage) {
+    return <p className={css({ p: "16", textAlign: "center" })}>Content coming soon.</p>;
+  }
+
+  return (
+    <>
+      {landingPage.hero && <Hero {...landingPage.hero} />}
+      <PageBody components={landingPage.components} />
+    </>
+  );
 }

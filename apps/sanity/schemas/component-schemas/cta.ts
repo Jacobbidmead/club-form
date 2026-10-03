@@ -26,14 +26,25 @@ export const cta = defineType({
     defineField({
       name: "internalLink",
       title: "Internal Page",
-      type: "string",
+      type: "reference",
+      to: [{ type: "page" }, { type: "landingPage" }],
       hidden: ({ parent }) => parent?.linkType !== "internal",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const parent = context.parent as { linkType?: string } | undefined;
+          return parent?.linkType === "internal" && !value ? "Choose a page to link to." : true;
+        }),
     }),
     defineField({
       name: "externalUrl",
       title: "External URL",
       type: "url",
       hidden: ({ parent }) => parent?.linkType !== "external",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const parent = context.parent as { linkType?: string } | undefined;
+          return parent?.linkType === "external" && !value ? "Enter a URL to link to." : true;
+        }),
     }),
     defineField({
       name: "variant",

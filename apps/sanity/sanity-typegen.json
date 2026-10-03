@@ -1,0 +1,5 @@
+{
+  "path": "../web/utils/queries/**/*.ts",
+  "schema": "./schema.json",
+  "generates": "../web/sanity.types.ts"
+}
