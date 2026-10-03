@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { stack } from "styled-system/patterns";
 
 import CTA from "../atoms/CTA";
 import SanityImage from "../atoms/SanityImage";
@@ -17,8 +18,7 @@ export default function Card({
 
   return (
     <article
-      className={css({
-        display: "grid",
+      className={stack({
         gap: "3",
         maxW: "md",
         mx: "auto",

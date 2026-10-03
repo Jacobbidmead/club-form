@@ -9,12 +9,30 @@ export default defineConfig({
   // Where to look for your css declarations
   include: ["./apps/web/{app,components}/**/*.{js,jsx,ts,tsx}"],
 
-  // Files to exclude
   exclude: [],
 
-  // Useful for theme customization
+  // Generate React layout components (Container, Flex, Grid, Stack, Box…) in styled-system/jsx
+  jsxFramework: "react",
+
+  patterns: {
+    extend: {
+      // Site-wide content container: full width on small screens, centred with growing side
+      container: {
+        transform(props) {
+          return {
+            position: "relative",
+            width: "100%",
+            maxWidth: "7xl",
+            mx: "auto",
+            px: { base: "4", tablet: "6", desktop: "10" },
+            ...props,
+          };
+        },
+      },
+    },
+  },
+
   theme: {
-    // Replaces Panda's default sm/md/lg/xl/2xl breakpoints.
     breakpoints,
     extend: {
       tokens: {
@@ -74,6 +92,5 @@ export default defineConfig({
     },
   },
 
-  // The output directory for your css system
   outdir: "styled-system",
 });
