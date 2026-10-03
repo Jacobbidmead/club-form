@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { getNavPages } from "@/utils/queries/page";
 import { getSiteSettings } from "@/utils/queries/siteSettings";
 import "./globals.css";
 
@@ -30,12 +29,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [settings, pages] = await Promise.all([getSiteSettings(), getNavPages()]);
+  const settings = await getSiteSettings();
 
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Header settings={settings} pages={pages} />
+        <Header settings={settings} />
         <main>{children}</main>
         <Footer settings={settings} />
       </body>

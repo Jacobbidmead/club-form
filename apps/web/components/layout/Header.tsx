@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { css } from "styled-system/css";
 
-import type { NavPagesQueryResult, SiteSettingsQueryResult } from "@/sanity.types";
+import type { SiteSettingsQueryResult } from "@/sanity.types";
 import CTA from "../atoms/CTA";
 import SanityImage from "../atoms/SanityImage";
+import Nav from "../organisms/Nav";
 
 type HeaderProps = {
   settings: SiteSettingsQueryResult;
-  pages: NavPagesQueryResult;
 };
 
-export default function Header({ settings, pages }: HeaderProps) {
+export default function Header({ settings }: HeaderProps) {
   const logo = settings?.headerSection?.headerLogo ?? settings?.logo;
   const siteTitle = settings?.siteTitle ?? "Club Form";
 
@@ -35,17 +35,10 @@ export default function Header({ settings, pages }: HeaderProps) {
           siteTitle
         )}
       </Link>
-      <nav className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5" })}>
-        {pages.map(
-          ({ title, slug }) =>
-            slug && (
-              <Link key={slug} href={`/${slug}`} className={css({ _hover: { color: "brand" } })}>
-                {title}
-              </Link>
-            ),
-        )}
+      <div className={css({ display: "flex", alignItems: "center", gap: "5" })}>
+        <Nav />
         {settings?.headerSection?.cta && <CTA {...settings.headerSection.cta} />}
-      </nav>
+      </div>
     </header>
   );
 }

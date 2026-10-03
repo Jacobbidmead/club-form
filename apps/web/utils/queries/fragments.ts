@@ -1,15 +1,11 @@
-// Shared GROQ projections. Interpolated into the queries in this folder so
-// every component is fetched with the same shape wherever it appears.
-
-export const imageFragment = /* groq */ `
+export const imageFragment = `
   asset->{ _id, url, metadata { lqip, dimensions { width, height } } },
   alt,
   hotspot,
   crop
 `;
 
-// Resolves a CTA's internal reference or external URL into a single `href`.
-export const linkFragment = /* groq */ `
+export const linkFragment = `
   _key,
   label,
   linkType,
@@ -22,15 +18,14 @@ export const linkFragment = /* groq */ `
   )
 `;
 
-export const heroFragment = /* groq */ `
+export const heroFragment = `
   heading,
   subtitle,
   image { ${imageFragment} },
   ctas[] { ${linkFragment} }
 `;
 
-// Add a branch here for every component listed in apps/sanity/schemas/page-components.ts.
-export const componentsFragment = /* groq */ `
+export const componentsFragment = `
   components[] {
     _key,
     _type,

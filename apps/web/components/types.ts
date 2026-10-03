@@ -16,3 +16,8 @@ export type LinkData = Omit<ComponentOfType<"cta">, "_key" | "_type">;
 export type SanityImageData = Omit<NonNullable<ComponentOfType<"card">["image"]>, "alt"> & {
   alt?: string | null;
 };
+
+export type NavItemData = {
+  label: string;
+  href: string;
+};

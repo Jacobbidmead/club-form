@@ -19,7 +19,6 @@ export const navPagesQuery = defineQuery(
   `*[_type == "page" && defined(slug.current)] | order(title asc) { title, "slug": slug.current }`,
 );
 
-// Cached per request so generateMetadata and the page share one fetch.
 export const getPage = cache(async (slug: string): Promise<PageQueryResult> => {
   try {
     return await client.fetch(pageQuery, { slug });
@@ -38,11 +37,11 @@ export async function getPageSlugs(): Promise<PageSlugsQueryResult> {
   }
 }
 
-export async function getNavPages(): Promise<NavPagesQueryResult> {
+export const getNavPages = cache(async (): Promise<NavPagesQueryResult> => {
   try {
     return await client.fetch(navPagesQuery);
   } catch (error) {
     console.error("Error fetching navigation pages:", error);
     return [];
   }
-}
+});
