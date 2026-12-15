@@ -20,7 +20,6 @@ export const siteSettingsQuery = defineQuery(`*[_id == "siteSettings"][0]{
   copyrightNotice
 }`);
 
-// Cached per request so the layout, metadata and pages share one fetch.
 export const getSiteSettings = cache(async (): Promise<SiteSettingsQueryResult> => {
   try {
     return await client.fetch(siteSettingsQuery);

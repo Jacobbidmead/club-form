@@ -16,7 +16,6 @@ export default function ComponentGenerator({ components = [] }: ComponentGenerat
       return null;
     }
 
-    // TypeScript can't correlate the registry entry with the narrowed union member.
     const Component = registeredComponent as ComponentType<PageComponent>;
 
     return <Component key={component._key} {...component} />;
