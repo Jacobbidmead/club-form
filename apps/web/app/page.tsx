@@ -9,7 +9,6 @@ export const revalidate = 60;
 export default async function Home() {
   const landingPage = await getLandingPage();
 
-  // A fresh dataset has no landing page yet; render a placeholder rather than a 404.
   if (!landingPage) {
     return <p className={css({ p: "16", textAlign: "center" })}>Content coming soon.</p>;
   }

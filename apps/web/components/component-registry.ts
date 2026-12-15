@@ -10,8 +10,6 @@ export type ComponentRegistry = {
   [K in PageComponentType]: ComponentType<ComponentOfType<K>>;
 };
 
-// Keyed by Sanity schema `name`. TypeScript errors here if a component is
-// queried in `componentsFragment` but has no UI registered.
 export const componentRegistry: ComponentRegistry = {
   hero: Hero,
   textSection: TextSection,
